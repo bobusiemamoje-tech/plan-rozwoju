@@ -19,3 +19,33 @@ jobs:
       - name: Wydanie
         env: { GH_TOKEN: '${{ github.token }}' }
         run: gh release create "v1.${{ github.run_number }}" PlanRozwoju.apk --title "Plan rozwoju 1.${{ github.run_number }}" --notes "Pobierz PlanRozwoju.apk na telefon i otwórz."
+  test:
+    needs: apk
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: PlanRozwoju-apk }
+      - name: Przyspieszenie emulatora
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+          sudo rm -rf /usr/share/dotnet /opt/ghc
+          mkdir -p wyniki; echo "run ${{ github.run_number }}" > wyniki/przebieg.txt
+      - uses: reactivecircus/android-emulator-runner@v2
+        continue-on-error: true
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          emulator-boot-timeout: 900
+          script: bash test/emulator.sh 2>&1 | tee wyniki/przebieg-testu.txt
+      - name: Zapisz wyniki testu
+        if: always()
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          cd wyniki && git init -q -b test-wyniki && git add -A
+          git -c user.name=test -c user.email=test@example.com commit -qm "Wyniki testu ${{ github.run_number }}"
+          git push -qf "https://x-access-token:$GH_TOKEN@github.com/${{ github.repository }}" test-wyniki
