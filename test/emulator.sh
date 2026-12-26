@@ -7,19 +7,10 @@ adb install -r PlanRozwoju.apk 2>&1 | tee $W/instalacja.txt
 adb shell pm grant $P android.permission.POST_NOTIFICATIONS
 sleep 30; adb logcat -c
 adb shell am start -W -n $P/.MainActivity | tee $W/start.txt; sleep 25; adb shell am start -n $P/.MainActivity; sleep 5; shot 1-start
-cat > /tmp/klik.py <<'P'
-import re,subprocess,sys
-subprocess.run('adb shell uiautomator dump /sdcard/u.xml',shell=True)
-x=subprocess.run('adb shell cat /sdcard/u.xml',shell=True,capture_output=True,text=True).stdout
-for n in re.findall(r'<node [^>]*>',x):
-    if re.search(sys.argv[1],n):
-        a,b,c,d=map(int,re.search(r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"',n).groups())
-        if c>a and d>b: subprocess.run(f'adb shell input tap {(a+c)//2} {(b+d)//2}',shell=True); print('klik',n[:200]); break
-else: print('BRAK',sys.argv[1])
-P
-python3 /tmp/klik.py 'Power BI, tydzie'; sleep 4; shot 2-tydzien
-adb shell input swipe 540 1900 540 500; sleep 2; adb shell input swipe 540 1900 540 500; sleep 2
-python3 /tmp/klik.py 'class="android.widget.CheckBox"'; sleep 2; shot 3-odhaczone
+# przesuwa temat AI niżej (przycisk ↓), potem odhacza pierwsze ćwiczenie
+adb shell input tap 807 891; sleep 3; shot 2-kolejnosc
+for i in 1 2 3; do adb shell input swipe 540 1900 540 1000 800; sleep 2; done; shot 3-cwiczenia
+for y in 700 900 1100 1300 1500 1700 1900; do adb shell input tap 400 $y; sleep 1; done; shot 3b-po-dotknieciu
 adb shell input keyevent HOME; sleep 3; adb shell cat $D/dane.json | tee $W/dane.txt; adb shell cat $D/przypomnienie.json | tee $W/przypomnienie.txt
 adb shell am force-stop $P; adb shell am start -W -n $P/.MainActivity; sleep 8; shot 4-po-restarcie
 U=$(adb shell stat -c %u /data/data/$P | tr -d '\r')
