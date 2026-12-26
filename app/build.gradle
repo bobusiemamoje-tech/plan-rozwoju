@@ -1,0 +1,10 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'pl.planrozwoju.app'
+    compileSdk 35
+    defaultConfig { applicationId 'pl.planrozwoju.app'; minSdk 26; targetSdk 34; versionCode((System.getenv('GITHUB_RUN_NUMBER') ?: '1').toInteger()); versionName "1.${System.getenv('GITHUB_RUN_NUMBER') ?: '0'}" }
+    // Stały klucz testowy, żeby kolejne wersje instalowały się bez utraty danych. Do Google Play użyj własnego.
+    signingConfigs { debug { storeFile file('testowy.keystore'); storePassword 'android'; keyAlias 'plan'; keyPassword 'android' } }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    lint { abortOnError false }
+}

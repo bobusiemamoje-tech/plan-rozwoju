@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Plan" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:statusBarColor">@color/tlo</item>
+        <item name="android:navigationBarColor">@color/tlo</item>
+        <item name="android:windowBackground">@color/tlo</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+    <color name="tlo">#e7e4df</color>
+</resources>
