@@ -2,6 +2,7 @@ package pl.planrozwoju.app;
 
 import android.app.*;
 import android.content.*;
+import android.os.Build;
 import java.util.Calendar;
 import org.json.*;
 
@@ -40,7 +41,8 @@ public class AlarmReceiver extends BroadcastReceiver {
                 if (at.getTimeInMillis() <= System.currentTimeMillis()) continue;
                 int day = (at.get(Calendar.DAY_OF_WEEK) + 5) % 7 + 1; // 1 = poniedziałek
                 for (int d = 0; d < days.length(); d++) if (days.optInt(d) == day) {
-                    m.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at.getTimeInMillis(), pi);
+                    if (Build.VERSION.SDK_INT < 31 || m.canScheduleExactAlarms()) m.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at.getTimeInMillis(), pi);
+                    else m.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at.getTimeInMillis(), pi);
                     return;
                 }
             }

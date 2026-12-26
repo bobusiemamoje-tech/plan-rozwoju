@@ -6,7 +6,7 @@ adb root; sleep 5; adb wait-for-device
 adb install -r PlanRozwoju.apk 2>&1 | tee $W/instalacja.txt
 adb shell pm grant $P android.permission.POST_NOTIFICATIONS
 sleep 30; adb logcat -c
-adb shell am start -W -n $P/.MainActivity | tee $W/start.txt; sleep 20; shot 1-start
+adb shell am start -W -n $P/.MainActivity | tee $W/start.txt; sleep 25; adb shell am start -n $P/.MainActivity; sleep 5; shot 1-start
 cat > /tmp/klik.py <<'P'
 import re,subprocess,sys
 subprocess.run('adb shell uiautomator dump /sdcard/u.xml',shell=True)
