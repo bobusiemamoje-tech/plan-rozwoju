@@ -1,0 +1,7 @@
+Starting: Intent { cmp=pl.planrozwoju.app/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: pl.planrozwoju.app/.MainActivity
+TotalTime: 1940
+WaitTime: 1962
+Complete

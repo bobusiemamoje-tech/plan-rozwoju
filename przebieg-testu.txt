@@ -1,0 +1,131 @@
++ mkdir -p wyniki
++ W=wyniki
++ P=pl.planrozwoju.app
++ D=/data/data/pl.planrozwoju.app/files
++ adb root
+restarting adbd as root
++ sleep 5
++ adb wait-for-device
++ adb install -r Stara.apk
++ tee wyniki/instalacja.txt
+Performing Streamed Install
+Success
++ adb shell am start -W -n pl.planrozwoju.app/.MainActivity
+Starting: Intent { cmp=pl.planrozwoju.app/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: pl.planrozwoju.app/.MainActivity
+TotalTime: 4206
+WaitTime: 4240
+Complete
++ sleep 15
++ adb shell am force-stop pl.planrozwoju.app
+++ tr -d '\r'
+++ adb shell stat -c %u /data/data/pl.planrozwoju.app
++ U=10192
++ echo '{"state/plan":{"start":"2027-01-04","order":[],"hidden":[]},"progress/pbi":{"id":"pbi","done":{"0-0":true,"0-1":true},"notes":{},"extra":{},"fb":{}}}'
++ adb push /tmp/d.json /data/data/pl.planrozwoju.app/files/dane.json
+/tmp/d.json: 1 file pushed, 0 skipped. 2.3 MB/s (150 bytes in 0.000s)
++ adb shell chown 10192:10192 /data/data/pl.planrozwoju.app/files/dane.json
++ adb shell restorecon /data/data/pl.planrozwoju.app/files/dane.json
+SELinux: Loaded file context from:
+		/system/etc/selinux/plat_file_contexts
+		/system_ext/etc/selinux/system_ext_file_contexts
+		/vendor/etc/selinux/vendor_file_contexts
++ adb install -r PlanRozwoju.apk
++ tee -a wyniki/instalacja.txt
+Performing Streamed Install
+Success
++ adb shell pm grant pl.planrozwoju.app android.permission.POST_NOTIFICATIONS
++ sleep 30
++ adb logcat -c
++ adb shell am start -W -n pl.planrozwoju.app/.MainActivity
++ tee wyniki/start.txt
+Starting: Intent { cmp=pl.planrozwoju.app/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: pl.planrozwoju.app/.MainActivity
+TotalTime: 1940
+WaitTime: 1962
+Complete
++ sleep 25
++ adb shell am start -n pl.planrozwoju.app/.MainActivity
+Starting: Intent { cmp=pl.planrozwoju.app/.MainActivity }
++ sleep 5
++ shot 1-start
++ adb exec-out screencap -p
++ adb shell input tap 540 640
++ sleep 3
++ shot 2-lekcja
++ adb exec-out screencap -p
++ adb shell input tap 540 760
++ sleep 3
++ adb shell input tap 85 965
++ sleep 2
++ shot 3-cwiczenia
++ adb exec-out screencap -p
++ adb shell input keyevent BACK
++ sleep 2
++ shot 3b-wstecz
++ adb exec-out screencap -p
++ adb shell input keyevent HOME
++ sleep 3
++ adb shell cat /data/data/pl.planrozwoju.app/files/dane.json
++ tee wyniki/dane.txt
+{"state/plan":{"start":"2027-01-04","order":[],"hidden":[]},"progress/pbi":{"id":"pbi","done":{"0-0":true,"0-1":true},"notes":{},"extra":{},"fb":{}},"progress/ai":{"id":"ai","done":{"0-0":true},"notes":{},"extra":{},"fb":{}}}+ adb shell cat /data/data/pl.planrozwoju.app/files/przypomnienie.json
++ tee wyniki/przypomnienie.txt
+{"on":false,"time":"18:00","days":[1,3,6],"body":"AI w praktyce: Dobre polecenia (prompty). Do tego krótka powtórka."}+ adb shell am force-stop pl.planrozwoju.app
++ adb shell am start -W -n pl.planrozwoju.app/.MainActivity
+Starting: Intent { cmp=pl.planrozwoju.app/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: pl.planrozwoju.app/.MainActivity
+TotalTime: 1268
+WaitTime: 1272
+Complete
++ sleep 8
++ shot 4-po-restarcie
++ adb exec-out screencap -p
+++ adb shell stat -c %u /data/data/pl.planrozwoju.app
+++ tr -d '\r'
++ U=10192
++ echo '{"on":true,"time":"18:00","days":[1,2,3,4,5,6,7],"body":"Power BI: Model danych"}'
++ adb push /tmp/p.json /data/data/pl.planrozwoju.app/files/przypomnienie.json
+/tmp/p.json: 1 file pushed, 0 skipped. 1.0 MB/s (82 bytes in 0.000s)
++ adb shell chown 10192:10192 /data/data/pl.planrozwoju.app/files/przypomnienie.json
++ adb shell restorecon /data/data/pl.planrozwoju.app/files/przypomnienie.json
+SELinux: Loaded file context from:
+		/system/etc/selinux/plat_file_contexts
+		/system_ext/etc/selinux/system_ext_file_contexts
+		/vendor/etc/selinux/vendor_file_contexts
++ adb shell am broadcast -n pl.planrozwoju.app/.AlarmReceiver -a android.intent.action.TIME_SET
+Broadcasting: Intent { act=android.intent.action.TIME_SET flg=0x400000 cmp=pl.planrozwoju.app/.AlarmReceiver }
+Broadcast completed: result=0
++ sleep 3
++ adb shell dumpsys alarm
++ grep -A6 pl.planrozwoju.app
++ head -30
++ adb shell am broadcast -n pl.planrozwoju.app/.AlarmReceiver -a pl.planrozwoju.app.NAUKA
+Broadcasting: Intent { act=pl.planrozwoju.app.NAUKA flg=0x400000 cmp=pl.planrozwoju.app/.AlarmReceiver }
+Broadcast completed: result=0
++ sleep 4
++ grep -E 'pkg=pl.planrozwoju.app|android.title=|android.text='
++ adb shell dumpsys notification --noredact
++ head
++ adb shell cmd statusbar expand-notifications
++ sleep 3
++ shot 5-powiadomienie
++ adb exec-out screencap -p
++ adb shell cmd statusbar collapse
++ adb shell cmd uimode night yes
+Night mode: yes
++ adb shell am force-stop pl.planrozwoju.app
++ adb shell am start -n pl.planrozwoju.app/.MainActivity
+Starting: Intent { cmp=pl.planrozwoju.app/.MainActivity }
++ sleep 8
++ shot 6-ciemny
++ adb exec-out screencap -p
++ adb logcat -d
++ grep -E 'FATAL EXCEPTION|AndroidRuntime|chromium.*(CONSOLE|Error)'
++ head -40
++ cat wyniki/bledy.txt

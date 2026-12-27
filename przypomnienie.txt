@@ -1,0 +1,1 @@
+{"on":false,"time":"18:00","days":[1,3,6],"body":"AI w praktyce: Dobre polecenia (prompty). Do tego krótka powtórka."}
