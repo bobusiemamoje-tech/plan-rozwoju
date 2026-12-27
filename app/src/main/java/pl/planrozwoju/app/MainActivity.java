@@ -42,7 +42,9 @@ public class MainActivity extends Activity {
         super.onPause();
     }
 
-    @Override public void onBackPressed() { moveTaskToBack(true); }
+    @Override public void onBackPressed() {
+        web.evaluateJavascript("window.planBack&&planBack()", r -> { if (!"true".equals(r)) moveTaskToBack(true); });
+    }
 
     @Override protected void onActivityResult(int req, int res, Intent d) {
         super.onActivityResult(req, res, d);

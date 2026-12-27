@@ -3,14 +3,20 @@ set -x
 mkdir -p wyniki; W=wyniki; P=pl.planrozwoju.app; D=/data/data/$P/files
 shot(){ adb exec-out screencap -p > $W/$1.png; }
 adb root; sleep 5; adb wait-for-device
-adb install -r PlanRozwoju.apk 2>&1 | tee $W/instalacja.txt
+# najpierw poprzednie wydanie z zapisanym postępem, potem aktualizacja
+adb install -r Stara.apk 2>&1 | tee $W/instalacja.txt
+adb shell am start -W -n $P/.MainActivity; sleep 15; adb shell am force-stop $P
+U=$(adb shell stat -c %u /data/data/$P | tr -d '\r')
+echo '{"state/plan":{"start":"2027-01-04","order":[],"hidden":[]},"progress/pbi":{"id":"pbi","done":{"0-0":true,"0-1":true},"notes":{},"extra":{},"fb":{}}}' > /tmp/d.json
+adb push /tmp/d.json $D/dane.json; adb shell chown $U:$U $D/dane.json; adb shell restorecon $D/dane.json
+adb install -r PlanRozwoju.apk 2>&1 | tee -a $W/instalacja.txt
 adb shell pm grant $P android.permission.POST_NOTIFICATIONS
 sleep 30; adb logcat -c
 adb shell am start -W -n $P/.MainActivity | tee $W/start.txt; sleep 25; adb shell am start -n $P/.MainActivity; sleep 5; shot 1-start
-# przesuwa temat AI niżej (przycisk ↓), potem odhacza pierwsze ćwiczenie
-adb shell input tap 807 891; sleep 3; shot 2-kolejnosc
-for i in 1 2 3; do adb shell input swipe 540 1900 540 1000 800; sleep 2; done; shot 3-cwiczenia
-for y in 700 900 1100 1300 1500 1700 1900; do adb shell input tap 400 $y; sleep 1; done; shot 3b-po-dotknieciu
+# otwiera lekcję, zakładkę ćwiczeń i odhacza pierwsze ćwiczenie
+adb shell input tap 540 640; sleep 3; shot 2-lekcja
+adb shell input tap 540 760; sleep 3; adb shell input tap 85 965; sleep 2; shot 3-cwiczenia
+adb shell input keyevent BACK; sleep 2; shot 3b-wstecz
 adb shell input keyevent HOME; sleep 3; adb shell cat $D/dane.json | tee $W/dane.txt; adb shell cat $D/przypomnienie.json | tee $W/przypomnienie.txt
 adb shell am force-stop $P; adb shell am start -W -n $P/.MainActivity; sleep 8; shot 4-po-restarcie
 U=$(adb shell stat -c %u /data/data/$P | tr -d '\r')

@@ -53,7 +53,7 @@ public class AlarmReceiver extends BroadcastReceiver {
         NotificationManager n = c.getSystemService(NotificationManager.class);
         n.createNotificationChannel(new NotificationChannel(CHANNEL, "Nauka", NotificationManager.IMPORTANCE_HIGH));
         PendingIntent open = PendingIntent.getActivity(c, 0, new Intent(c, MainActivity.class), PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
-        n.notify(1, new Notification.Builder(c, CHANNEL).setSmallIcon(R.drawable.powiadomienie).setColor(0xFFC8371E)
+        n.notify(1, new Notification.Builder(c, CHANNEL).setSmallIcon(R.drawable.powiadomienie).setColor(0xFF5B2EE0)
                 .setContentTitle("Czas na naukę").setContentText(body).setStyle(new Notification.BigTextStyle().bigText(body))
                 .setContentIntent(open).setAutoCancel(true).build());
     }

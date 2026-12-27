@@ -6,5 +6,5 @@
         <item name="android:windowBackground">@color/tlo</item>
         <item name="android:windowLightStatusBar">true</item>
     </style>
-    <color name="tlo">#e7e4df</color>
+    <color name="tlo">#ffffff</color>
 </resources>
