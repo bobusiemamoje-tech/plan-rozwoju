@@ -69,3 +69,12 @@ summary{cursor:pointer;color:var(--t);font-weight:600;min-height:44px;display:fl
 .sw input{appearance:none;width:56px;height:32px;min-height:0;border-radius:16px;padding:0;position:relative;background:var(--line);border:0}.sw input::before{content:"";position:absolute;width:24px;height:24px;border-radius:50%;background:#fff;top:4px;left:4px;transition:left .15s}.sw input:checked{background:var(--c)}.sw input:checked::before{left:28px}
 .box pre{background:var(--bg)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* Powtórki i zapas */
+.rv{margin:18px 0 0}.rv button{margin-top:12px}.rv .main{background:var(--c);color:var(--o)}
+#s-powtorka .lh .bar{margin-top:14px;background:#0003}#s-powtorka .lh .bar i{background:var(--o)}
+.qq{font-size:23px;margin:4px 0 18px;overflow-wrap:anywhere}
+.op{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;text-align:start;margin-bottom:10px;padding:16px 18px;background:var(--s);border:2px solid transparent;overflow-wrap:anywhere}
+.op:disabled{opacity:1;cursor:default}.op.good{background:#17803d;color:#fff}.op.bad{border-color:#d92d4a}
+.why{background:var(--soft);border-radius:16px;padding:14px 16px;margin-top:14px}
+.zap{border:2px dashed var(--line);border-radius:18px;padding:12px 16px;margin:0 0 14px;color:var(--dim);font-size:15px}.zap b{color:var(--ink)}
+.zs{padding:0 16px 12px}
