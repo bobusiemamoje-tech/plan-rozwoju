@@ -572,6 +572,94 @@ const BASE=[
   ]
  },
  {
+  "id": "automate",
+  "name": "Power Automate",
+  "c": 7,
+  "weeks": [
+   {
+    "t": "Pierwsze przepływy w chmurze",
+    "goal": "Tworzysz przepływ, który sam reaguje na zdarzenie, i umiesz znaleźć przyczynę błędu.",
+    "learn": [
+     "Przepływ to wyzwalacz i akcje: „gdy coś się stanie, zrób to i to”. Wyzwalacz jest jeden, akcji może być wiele.",
+     "Są trzy podstawowe typy: automatyczny (na zdarzenie, np. nowy mail), błyskawiczny (na kliknięcie) i zaplanowany (o wybranej godzinie).",
+     "Łączniki to połączenia z aplikacjami. Standardowe, np. Outlook czy OneDrive, są w wersji darmowej i w planach Microsoft 365. Łączniki premium wymagają dodatkowej licencji.",
+     "Zawartość dynamiczna to dane z wcześniejszych kroków, np. temat maila. Wstawiasz ją w pola kolejnych akcji.",
+     "Historia uruchomień pokazuje każdy krok: co weszło, co wyszło i gdzie jest błąd. Od niej zaczynaj szukanie problemu."
+    ],
+    "code": "Zaplanowany przepływ: poniedziałek, 8:00\n  ↓\nPobierz wiersze z tabeli Excela (OneDrive)\n  ↓\nWyślij mi wiadomość e-mail\n  Temat: Dane na nowy tydzień\n\nPolecenie dla Copilota w Power Automate\n(najlepiej działa po angielsku):\n\"Every Monday at 8:00 send me an email\n with the rows from my Excel table.\"",
+    "ex": [
+     [
+      "Zbuduj przepływ błyskawiczny, który po kliknięciu wysyła Ci maila z dzisiejszą datą.",
+      "Wyzwalacz: ręczne uruchomienie przepływu. Akcja: wyślij wiadomość e-mail do siebie.\n\nData jako wyrażenie:\nconvertTimeZone(utcNow(), 'UTC', 'Central European Standard Time', 'yyyy-MM-dd')\n\nSamo utcNow() podaje czas uniwersalny, więc tuż po północy w Polsce pokaże jeszcze wczorajszą datę."
+     ],
+     [
+      "Zrób przepływ automatyczny: załączniki z maili o temacie zawierającym „Raport” trafiają do folderu w OneDrive.",
+      "Wyzwalacz: nadejście nowej wiadomości, z filtrem tematu „Raport” i włączonym dołączaniem załączników. Akcja: utwórz plik w OneDrive, nazwa i zawartość z załącznika. Pętla po załącznikach zwykle doda się sama.\n\nPrzetestuj mailem do siebie z dwoma załącznikami: w folderze powinny być dwa pliki."
+     ],
+     [
+      "Celowo zepsuj przepływ (np. zmień nazwę folderu docelowego) i znajdź przyczynę w historii uruchomień.",
+      "Otwórz nieudane uruchomienie i znajdź pierwszy czerwony krok. Komunikat o braku pliku lub folderu wskazuje złą ścieżkę, a 401 lub 403 zwykle problem z logowaniem albo uprawnieniami. Popraw krok i uruchom ponownie."
+     ]
+    ],
+    "links": [
+     [
+      "Microsoft: pierwszy przepływ krok po kroku (po angielsku)",
+      "https://learn.microsoft.com/pl-pl/power-automate/get-started-tutorial"
+     ],
+     [
+      "Microsoft Learn: możliwości Power Automate (po angielsku)",
+      "https://learn.microsoft.com/en-us/training/paths/demonstrate-capabilities-microsoft-power-automate/"
+     ],
+     [
+      "Copilot w Power Automate: jak go używać (po polsku)",
+      "https://www.m365.fm/pl/community/u/mirko-p/blog/copilot-in-power-automate-how-to-use/"
+     ]
+    ]
+   },
+   {
+    "t": "Warunki, zatwierdzenia i własny projekt",
+    "goal": "Automatyzujesz prawdziwy proces razem z obsługą błędów.",
+    "learn": [
+     "Warunek dzieli przepływ na dwie ścieżki: tak i nie. Pętla „zastosuj do każdego” powtarza kroki dla każdego wiersza.",
+     "Tabela w Excelu musi być sformatowana jako tabela (Ctrl+T), inaczej przepływ jej nie zobaczy.",
+     "Zatwierdzenie zatrzymuje przepływ do czasu decyzji człowieka. Stosuj je przy pieniądzach i wiadomościach do klientów.",
+     "Dodaj krok powiadomienia, który uruchamia się po niepowodzeniu poprzedniego. Cichy błąd jest gorszy niż brak automatyzacji.",
+     "Uważaj na zapętlenie: przepływ uruchamiany zmianą pliku nie powinien zmieniać tego samego pliku.",
+     "Przepływ działa na Twoim koncie i uprawnieniach. Zapisz, kto przejmie go podczas Twojej nieobecności."
+    ],
+    "code": "Wyzwalacz: ręcznie\n  ↓\nPobierz wiersze z tabeli „Sprzedaz”\n  ↓\nZastosuj do każdego wiersza\n  Warunek (wyrażenie):\n  mul(int(item()?['ilosc']), int(item()?['cena']))\n    jest większe lub równe 500\n    Tak → dopisz wiersz do tabeli „Duze”\n    Nie → nic nie rób\n  ↓\nWyślij mail: „Gotowe”\n(przy błędzie: osobny mail z linkiem do przepływu)",
+    "ex": [
+     [
+      "Wczytaj sprzedaz.csv do Excela, zapisz w OneDrive jako tabelę i zbuduj przepływ z lekcji. Ile wierszy trafi do tabeli „Duze”?",
+      "4 wiersze: 600, 500, 1000 i 800, razem 2900. Warunek „większe niż 500” dałby tylko 3 wiersze, bo pominąłby dokładnie 500.\n\nPrzed ponownym testem wyczyść tabelę „Duze”, inaczej wiersze się powtórzą."
+     ],
+     [
+      "Dodaj powiadomienie o błędzie i sprawdź je, zmieniając na chwilę nazwę tabeli.",
+      "W ustawieniach ostatniego kroku wybierz uruchamianie po niepowodzeniu poprzedniego. Mail powinien zawierać nazwę przepływu, godzinę i to, co trzeba zrobić. Po teście przywróć nazwę tabeli."
+     ],
+     [
+      "Projekt modułu: zautomatyzuj jedną własną czynność, która zajmuje co najmniej 15 minut tygodniowo.",
+      "Najpierw rozpisz: wyzwalacz, dane, kroki, wyjątki, kto dostaje wynik. Przez tydzień rób zadanie równolegle ręcznie i porównuj.\n\nLista kontrolna: działa na danych próbnych, powiadamia o błędzie, nie wysyła niczego na zewnątrz bez zatwierdzenia, ma opis i zastępcę.\n\nOszczędność: 15 minut tygodniowo to około 13 godzin rocznie. Odejmij od tego czas budowy i poprawek."
+     ]
+    ],
+    "links": [
+     [
+      "Microsoft Learn: tworzenie i zarządzanie przepływami, z zatwierdzeniami (po angielsku)",
+      "https://learn.microsoft.com/en-us/training/paths/create-manage-automated-processes-by-using-power-automate/"
+     ],
+     [
+      "Microsoft Learn: automatyzacja procesu w firmie (po angielsku)",
+      "https://learn.microsoft.com/training/paths/automate-process-power-automate"
+     ],
+     [
+      "Microsoft: rodzaje licencji Power Automate (po angielsku)",
+      "https://learn.microsoft.com/en-us/power-platform/admin/power-automate-licensing/types"
+     ]
+    ]
+   }
+  ]
+ },
+ {
   "id": "py",
   "name": "Python",
   "c": 2,

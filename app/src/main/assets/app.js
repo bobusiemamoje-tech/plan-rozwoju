@@ -10,7 +10,7 @@ if(k.startsWith('topics/')){try{const weeks=JSON.parse(v.weeksJson);if(Array.isA
 const save=(k,v)=>{DATA[k]=v;bad=!B.save(JSON.stringify(DATA));return !bad};
 const P=id=>prog[id]||(prog[id]={id,done:{},notes:{},extra:{},fb:{}}),saveP=id=>save('progress/'+id,P(id)),savePlan=()=>save('state/plan',plan);
 const own=()=>Object.values(custom).sort((a,b)=>(a.created||0)-(b.created||0));
-const color=t=>{const i=BASE.findIndex(b=>b.id===t.id);return 'k'+(i>=0?BASE[i].c:[7,8,9,4,5,6,2,0][own().findIndex(o=>o.id===t.id)%8])};
+const color=t=>{const i=BASE.findIndex(b=>b.id===t.id);return 'k'+(i>=0?BASE[i].c:[8,9,4,5,6,7,2,0][own().findIndex(o=>o.id===t.id)%8])};
 const all=()=>{const p=t=>{const i=plan.order.indexOf(t.id);return i<0?999:i};return [...BASE,...own()].map((t,i)=>[t,i]).sort((a,b)=>p(a[0])-p(b[0])||a[1]-b[1]).map(x=>x[0])};
 const shown=()=>all().filter(t=>!plan.hidden.includes(t.id));
 const items=(t,w)=>(t.weeks[w].ex||[]).map((e,i)=>({k:w+'-'+i,q:e[0],a:e[1]})).concat((P(t.id).extra[w]||[]).map(e=>({k:w+'-x'+e.id,q:e.q,x:e.id})));
